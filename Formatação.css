@@ -400,11 +400,265 @@ h2{
 .texto-parte p:last-child{
     margin-bottom: 0;
 }
+.lista-partes > section{
+    margin: 12px 0;
+    border: 1px solid rgba(255, 211, 13, 0.7);
+    border-radius: 8px;
+    background: rgba(36, 0, 26, 0.7);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(3px);
+}
+.lista-partes > section > h3{
+    margin: 0;
+    padding: 14px 18px;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 211, 13, 0.45);
+    background: linear-gradient(135deg, rgba(91, 13, 63, 0.8), rgba(36, 0, 26, 0.8));
+    font-size: 1.15rem;
+    text-shadow: 1px 1px 2px #000;
+}
+.lista-partes .conteudo-parte{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 16px;
+}
+.lista-partes .conteudo-parte img{
+    display: block;
+    width: 70%;
+    max-width: 70%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+.lista-partes .conteudo-parte p{
+    width: 70%;
+    max-width: 70%;
+    margin: 0 auto;
+    text-align: center;
+}
+/* Página Sobre Hirohiko Araki */
+.pagina-autor{
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+.titulo-pagina{
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 40px;
+}
+.apresentacao-autor{
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 25px;
+    align-items: center;
+    padding: 20px;
+    border: 2px solid #ffd30d;
+    border-radius: 12px;
+    background: #24001a;
+}
+.foto-autor{
+    margin: 0;
+}
+.foto-autor img{
+    display: block;
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border: 3px solid #b71c3a;
+    border-radius: 10px;
+}
+.informacoes-autor h2,
+.biografia-autor h2,
+.secao-curiosidades h2{
+    margin-top: 0;
+}
+.informacoes-autor p{
+    margin: 8px 0;
+    font-size: 18px;
+}
+.biografia-autor,
+.secao-curiosidades{
+    margin-top: 30px;
+}
+.biografia-autor{
+    padding: 20px;
+    border-left: 5px solid #b71c3a;
+    border-radius: 8px;
+    background: #24001a;
+}
+.secao-curiosidades h2{
+    text-align: center;
+}
+.cards-curiosidades{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+.card-curiosidade{
+    overflow: hidden;
+    border: 2px solid #ffd30d;
+    border-radius: 12px;
+    background: #5b0d3f;
+}
+.card-curiosidade img{
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.conteudo-card{
+    padding: 15px;
+}
+.conteudo-card h3{
+    margin: 0 0 8px;
+    color: white;
+}
+.conteudo-card p,
+.biografia-autor p{
+    margin: 0 0 10px;
+    line-height: 1.5;
+}
+.area-voltar{
+    margin-top: 30px;
+    text-align: center;
+}
+.botao-voltar{
+    display: inline-block;
+    padding: 12px 20px;
+    border: 2px solid white;
+    border-radius: 8px;
+    background: #b71c3a;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+.botao-voltar:hover,
+.botao-voltar:focus-visible{
+    background: #e53952;
+}
+/* Página principal */
+.pagina-principal{
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+.titulo-principal{
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 38px;
+}
+.video-container{
+    max-width: 760px;
+    margin: 0 auto 35px;
+    padding: 8px;
+    border: 2px solid #ffd30d;
+    border-radius: 12px;
+    background: #24001a;
+}
+.video-container iframe{
+    display: block;
+    width: 100%;
+    height: 420px;
+    border: 0;
+    border-radius: 8px;
+}
+.sobre-obra,
+.sobre-stands,
+.sobre-estilo{
+    margin-top: 20px;
+    padding: 20px;
+    border-left: 5px solid #b71c3a;
+    border-radius: 8px;
+    background: #24001a;
+}
+.sobre-obra h2,
+.sobre-stands h2,
+.sobre-estilo h2{
+    margin-top: 0;
+    color: #ffd30d;
+}
+.sobre-obra p,
+.sobre-stands p,
+.sobre-estilo p{
+    font-size: 18px;
+    line-height: 1.6;
+}
 @media (max-width: 600px){
     .personagens{
         overflow-x: auto;
     }
     .tabeladepersonagens{
         min-width: 520px;
+    }
+    .lista-partes .conteudo-parte{
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .lista-partes .conteudo-parte img{
+        width: 100%;
+        max-width: 100%;
+    }
+}
+@media (max-width: 800px){
+    .apresentacao-autor{
+        grid-template-columns: 1fr;
+    }
+    .foto-autor img{
+        height: 300px;
+    }
+    .cards-curiosidades{
+        grid-template-columns: 1fr;
+    }
+    .card-curiosidade img{
+        height: 250px;
+    }
+}
+@media (max-width: 480px){
+    .pagina-autor{
+        width: 92%;
+        padding: 25px 0;
+    }
+    .titulo-pagina{
+        font-size: 28px;
+    }
+    .apresentacao-autor,
+    .biografia-autor,
+    .conteudo-card{
+        padding: 15px;
+    }
+    .informacoes-autor p{
+        font-size: 16px;
+    }
+    .foto-autor img,
+    .card-curiosidade img{
+        height: 220px;
+    }
+    .pagina-principal{
+        width: 92%;
+        padding: 25px 0;
+    }
+    .titulo-principal{
+        font-size: 28px;
+    }
+    .video-container{
+        padding: 5px;
+    }
+    .video-container iframe{
+        height: 220px;
+    }
+    .sobre-obra,
+    .sobre-stands,
+    .sobre-estilo{
+        padding: 15px;
+    }
+    .sobre-obra p,
+    .sobre-stands p,
+    .sobre-estilo p{
+        font-size: 16px;
     }
 }
