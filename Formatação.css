@@ -5,15 +5,25 @@
     background-color: transparent;
     text-align: center;
 }
-header{
+*{
+    box-sizing: border-box;
+}
+html{
+    background-color: #24001a;
+    scroll-behavior: smooth;
+}
+body{
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+#header{
     position: relative;
     isolation: isolate;
     min-height: 400px;
     padding: 40px;
-    box-sizing: border-box;
     background-color: #24001a;
 }
-header::before {
+#header::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -23,16 +33,13 @@ header::before {
     background-position: center;
     mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
 }
-html{
-    background-color: #24001a;
-}
 p{
     color: white;
     text-shadow: -1px -1px 0 black,
                  1px -1px 0 black,
                 -1px  1px 0 black,
                  1px  1px 0 black;
-                 font-size: 21px;
+                 font-size: clamp(16px, 1.4vw, 19px);
 }
 h1{
     color: white;
@@ -162,7 +169,8 @@ h2{
 }
 .tabeladepersonagens{
     margin: 0 auto;
-    width: 95%;
+    width: 100%;
+    min-width: 760px;
     text-align: center;
     background-image:
         linear-gradient(rgba(36, 0, 26, 0.25), rgba(36, 0, 26, 0.25)),
@@ -237,13 +245,13 @@ h2{
     backdrop-filter: blur(3px);
 }
 .tabeladepersonagens tr > :nth-child(1){
-    width: 10%;
+    width: 22%;
 }
 .tabeladepersonagens tr > :nth-child(2){
-    width: 80%;
+    width: 56%;
 }
 .tabeladepersonagens tr > :nth-child(3){
-    width: 10%;
+    width: 22%;
 }
 .tabeladepersonagens .fotoperso,
 .tabeladepersonagens .standperso{
@@ -288,9 +296,18 @@ h2{
     margin: 2px 0;
 }
 .lista-partes{
-    width: 95%;
-    max-width: none;
+    width: min(95%, 1400px);
+    max-width: 1400px;
     margin: 32px auto;
+}
+.titulo-partes,
+.introducao-partes{
+    text-align: center;
+}
+.introducao-partes{
+    max-width: 70ch;
+    margin: 0 auto 24px;
+    line-height: 1.6;
 }
 .lista-partes details{
     margin: 12px 0;
@@ -426,17 +443,18 @@ h2{
 }
 .lista-partes .conteudo-parte img{
     display: block;
-    width: 70%;
-    max-width: 70%;
+    width: min(70%, 720px);
+    max-width: 100%;
     height: auto;
     margin: 0 auto;
     border-radius: 8px;
 }
 .lista-partes .conteudo-parte p{
-    width: 70%;
-    max-width: 70%;
+    width: min(70%, 900px);
+    max-width: 100%;
     margin: 0 auto;
-    text-align: center;
+    line-height: 1.65;
+    text-align: left;
 }
 /* Página Sobre Hirohiko Araki */
 .pagina-autor{
@@ -588,20 +606,97 @@ h2{
     font-size: 18px;
     line-height: 1.6;
 }
+@media (max-width: 1000px){
+    #header{
+        min-height: 0;
+        padding: 32px 24px;
+    }
+    .apresentacao-autor{
+        grid-template-columns: minmax(220px, 1fr) 1.5fr;
+    }
+    .cards-curiosidades{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 @media (max-width: 600px){
+    #header{
+        padding: 24px 16px;
+    }
+    .logo{
+        width: min(160px, 52%);
+        margin-bottom: 10px;
+    }
+    .titulo{
+        font-size: clamp(1.6rem, 8vw, 2.2rem);
+    }
+    .atalhos{
+        gap: 8px;
+        margin: 16px 0 8px;
+    }
+    .atalhos h2{
+        margin: 0 0 4px;
+        font-size: 1.15rem;
+    }
+    .botao-atalho{
+        flex: 1 1 calc(50% - 8px);
+        min-height: 44px;
+        padding: 12px 10px;
+        text-align: center;
+    }
+    #conteúdo{
+        padding-right: 12px;
+        padding-left: 12px;
+    }
     .personagens{
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
     .tabeladepersonagens{
-        min-width: 520px;
+        min-width: 700px;
+    }
+    .lista-partes{
+        width: 100%;
+        margin: 20px auto;
+    }
+    .lista-partes > section > h3{
+        padding: 13px 14px;
+        font-size: 1.05rem;
     }
     .lista-partes .conteudo-parte{
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+        gap: 12px;
+        padding: 12px;
     }
-    .lista-partes .conteudo-parte img{
+    .lista-partes .conteudo-parte img,
+    .lista-partes .conteudo-parte p{
         width: 100%;
         max-width: 100%;
+    }
+    .lista-partes .conteudo-parte p{
+        font-size: 16px;
+    }
+    .video-container iframe{
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+    .pagina-principal,
+    .pagina-autor{
+        width: 100%;
+        padding: 24px 0;
+    }
+    .cards-curiosidades{
+        grid-template-columns: 1fr;
+    }
+    .sobre-obra,
+    .sobre-stands,
+    .sobre-estilo,
+    .biografia-autor{
+        padding: 16px;
+    }
+    #footer{
+        padding: 12px 16px;
+        text-align: center;
     }
 }
 @media (max-width: 800px){
@@ -649,7 +744,8 @@ h2{
         padding: 5px;
     }
     .video-container iframe{
-        height: 220px;
+        height: auto;
+        aspect-ratio: 16 / 9;
     }
     .sobre-obra,
     .sobre-stands,
@@ -660,5 +756,15 @@ h2{
     .sobre-stands p,
     .sobre-estilo p{
         font-size: 16px;
+    }
+}
+@media (prefers-reduced-motion: reduce){
+    html{
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after{
+        transition-duration: 0.01ms !important;
     }
 }
